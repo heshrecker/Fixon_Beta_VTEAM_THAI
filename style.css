@@ -1,0 +1,558 @@
+/* ======================================
+   FIXON ENERGY DASHBOARD
+   STEP 02 - MODERN UI
+====================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+
+    --bg:#070b16;
+    --bg2:#101726;
+    --card:#111a2c;
+    --card2:#16223a;
+
+    --border:rgba(255,255,255,.08);
+
+    --text:#ffffff;
+    --text2:#9fb4d9;
+
+    --blue:#2D9CFF;
+    --green:#22C55E;
+    --purple:#AE4BFF;
+    --orange:#FF8A00;
+    --red:#FF4D6D;
+    --yellow:#FFD54F;
+
+}
+
+body{
+
+    background:
+    radial-gradient(circle at top,#14264d 0%,#070b16 45%);
+    color:var(--text);
+    overflow-x:hidden;
+
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#27467c;
+    border-radius:20px;
+
+}
+
+/* Sidebar */
+
+.sidebar{
+
+    position:fixed;
+
+    left:0;
+    top:0;
+
+    width:250px;
+    height:100vh;
+
+    background:rgba(16,23,38,.75);
+
+    backdrop-filter:blur(18px);
+
+    border-right:1px solid var(--border);
+
+    padding:30px 20px;
+
+    z-index:999;
+
+}
+
+.logo{
+
+    text-align:center;
+    margin-bottom:45px;
+
+}
+
+.logo i{
+
+    color:var(--blue);
+
+    font-size:55px;
+
+    margin-bottom:10px;
+
+    text-shadow:0 0 25px var(--blue);
+
+}
+
+.logo h3{
+
+    font-size:34px;
+    font-weight:700;
+
+}
+
+.logo p{
+
+    color:var(--text2);
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+    padding:0;
+
+}
+
+.sidebar li{
+
+    display:flex;
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:15px;
+
+    padding:16px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    color:#d7e3ff;
+
+}
+
+.sidebar li:hover{
+
+    background:#172642;
+
+}
+
+.sidebar li.active{
+
+    background:linear-gradient(90deg,#2D9CFF,#0066ff);
+
+    box-shadow:
+
+    0 0 25px rgba(45,156,255,.35);
+
+}
+
+.sidebar li i{
+
+    width:22px;
+
+    font-size:18px;
+
+}
+
+/* Live */
+
+.status{
+
+    position:absolute;
+
+    bottom:30px;
+
+    left:20px;
+    right:20px;
+
+    padding:18px;
+
+    border-radius:15px;
+
+    background:#16223a;
+
+    text-align:center;
+
+}
+
+.online{
+
+    width:12px;
+    height:12px;
+
+    background:#00ff55;
+
+    border-radius:50%;
+
+    margin:auto;
+
+    margin-bottom:10px;
+
+    animation:pulse 1.5s infinite;
+
+    box-shadow:
+    0 0 15px #00ff55,
+    0 0 30px #00ff55;
+
+}
+
+/* Main */
+
+.main{
+
+    margin-left:250px;
+
+    padding:35px;
+
+}
+
+/* Top */
+
+.topbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:35px;
+
+}
+
+.topbar h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+.clock{
+
+    background:#16223a;
+
+    padding:12px 22px;
+
+    border-radius:14px;
+
+    font-size:18px;
+
+}
+
+/* Cards */
+
+.cardBox{
+
+    background:rgba(17,26,44,.85);
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    padding:25px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.cardBox::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-50%;
+
+    top:-50%;
+
+    width:180%;
+
+    height:180%;
+
+    background:
+
+    linear-gradient(
+
+    transparent,
+
+    rgba(255,255,255,.05),
+
+    transparent);
+
+    transform:rotate(25deg);
+
+}
+
+.cardBox:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+
+    0 10px 35px rgba(0,0,0,.35);
+
+}
+
+.cardBox h6{
+
+    color:#9fb4d9;
+
+    margin-bottom:10px;
+
+}
+
+.cardBox h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+.cardBox i{
+
+    font-size:42px;
+
+    color:var(--orange);
+
+    opacity:.9;
+
+}
+
+/* Colors */
+
+.blue{
+
+    border-left:5px solid var(--blue);
+
+}
+
+.green{
+
+    border-left:5px solid var(--green);
+
+}
+
+.purple{
+
+    border-left:5px solid var(--purple);
+
+}
+
+/* Panels */
+
+.panel{
+
+    margin-top:25px;
+
+    background:rgba(17,26,44,.85);
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    padding:25px;
+
+    transition:.35s;
+
+}
+
+.panel:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.panel h5{
+
+    margin-bottom:25px;
+
+    font-weight:600;
+
+}
+
+.phase{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    font-size:22px;
+
+    padding:18px;
+
+    margin-bottom:14px;
+
+    border-radius:14px;
+
+    background:#182540;
+
+}
+
+.phase span{
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+#vR{
+
+    color:#ff6161;
+
+}
+
+#vY{
+
+    color:#FFD84A;
+
+}
+
+#vB{
+
+    color:#43A5FF;
+
+}
+
+#h1R,
+#h2R{
+
+    color:#ff6161;
+
+}
+
+#h1Y,
+#h2Y{
+
+    color:#FFD84A;
+
+}
+
+#h1B,
+#h2B{
+
+    color:#43A5FF;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+.sidebar{
+    width:80px;
+}
+
+.logo h3,
+.logo p{
+    display:none;
+}
+
+.sidebar li{
+    justify-content:center;
+    font-size:0;
+}
+
+.sidebar li i{
+    font-size:20px;
+}
+
+.main{
+    margin-left:80px;
+}
+
+}
+
+@media(max-width:768px){
+
+.sidebar{
+    display:none;
+}
+
+.main{
+    margin-left:0;
+    padding:20px;
+}
+
+.topbar{
+    flex-direction:column;
+    gap:15px;
+}
+
+.cardBox{
+    margin-bottom:20px;
+}
+
+.phase{
+    font-size:18px;
+}
+
+}
+@keyframes pulse{
+
+0%{
+    transform:scale(1);
+    opacity:1;
+}
+
+50%{
+    transform:scale(1.4);
+    opacity:.5;
+}
+
+100%{
+    transform:scale(1);
+    opacity:1;
+}
+
+}
+
+.cardBox{
+    transition:.3s;
+}
+
+.cardBox:hover{
+    transform:translateY(-10px);
+}
+
+span{
+    transition:.25s;
+}
+
+#boiler{
+    font-size:40px;
+    font-weight:700;
+}
+
+#gaugeR,
+#gaugeY,
+#gaugeB,
+#gaugePower,
+#gaugeFreq{
+    height:320px;
+}
